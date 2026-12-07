@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackk start page mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--blackk:#0B0B0B;--graphite:#111;--carbon:#1C1C1C;--slate:#2A2A2A;--smoke:#828282;--bone:#FDFDFD;--gold:#C9A227;--d:"Space Grotesk",sans-serif;--b:Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--graphite);color:var(--bone);font:400 17px/1.6 var(--b)}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+h1,h2,h3{font-family:var(--d);font-weight:600;letter-spacing:-.01em;line-height:1.15;text-wrap:balance}p{text-wrap:pretty}
+.smoke{color:var(--smoke)}
+a{color:var(--bone);text-decoration:underline;text-decoration-color:var(--smoke);text-underline-offset:5px}
+header{background:var(--blackk)}
+header .w{display:flex;align-items:center;justify-content:space-between;height:96px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:46px;height:46px}
+.logo b{display:block;font:700 26px/1 var(--d);letter-spacing:.08em}
+.logo span{display:block;font-size:10px;line-height:1;letter-spacing:.3em;color:var(--smoke);margin-top:7px}
+nav{display:flex;gap:40px;font-size:15px}
+nav a{text-decoration:none}
+.hero{background:var(--blackk);height:640px;position:relative;overflow:hidden;border-bottom:1px solid var(--slate)}
+.hero .w{height:100%;position:relative}
+.hero-text{position:absolute;top:144px;left:32px;max-width:660px}
+.hero h1{font-size:84px;font-weight:700;letter-spacing:-.025em;line-height:1.02}
+.hero p{font-size:22px;color:#b5b5b5;margin:28px 0 40px}
+.btn{display:inline-block;border:1px solid var(--bone);border-radius:3px;padding:13px 30px;font:600 17px/1.4 var(--d);text-decoration:none}
+.grow{position:absolute;right:32px;bottom:0;width:360px;height:600px}
+section{padding:96px 0}
+.latest{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.latest svg{width:100%;display:block;border-radius:3px;background:var(--blackk)}
+.latest h2{font-size:44px;margin:14px 0 18px}
+.latest p{margin-bottom:26px;font-size:18px}
+.topics{border-top:1px solid var(--slate);border-bottom:1px solid var(--slate);background:var(--blackk)}
+.topics .w{display:grid;grid-template-columns:repeat(3,1fr);gap:56px}
+.topics h3{font-size:32px;margin-bottom:12px}
+.topics p{color:#b5b5b5}
+.me{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.me h2{font-size:32px;margin-bottom:16px}
+.me p{margin-bottom:18px}
+footer{background:var(--blackk);border-top:1px solid var(--slate);padding:40px 0;font-size:15px;color:var(--smoke)}
+footer .w{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer a{color:var(--smoke);text-decoration:none;margin-right:24px}
+footer b{font:600 18px var(--d);color:var(--bone)}
+@media(max-width:760px){
+ .w{padding:0 24px}
+ header .w{height:80px}.logo svg{width:36px;height:36px}.logo b{font-size:20px}.logo span{font-size:8px}
+ nav{gap:16px;font-size:14px}
+ .hero{height:600px}.hero-text{top:72px;left:24px;right:24px}
+ .hero h1{font-size:48px}.hero p{font-size:19px;margin:20px 0 28px}
+ .grow{right:8px;width:170px;height:284px}
+ section{padding:64px 0}
+ .latest,.topics .w,.me{grid-template-columns:1fr;gap:36px}
+ .latest h2{font-size:34px}
+}
+</style>
+</head>
+<body>
+<header><div class="w">
+  <div class="logo">
+    <svg viewBox="10 14 190 186" aria-hidden="true"><path d="M92 44Q103.8 106.2 166 118Q103.8 129.8 92 192Q80.2 129.8 18 118Q80.2 106.2 92 44Z" fill="#FDFDFD"/><path d="M160 22Q165.8 52.2 196 58Q165.8 63.8 160 94Q154.2 63.8 124 58Q154.2 52.2 160 22Z" fill="#FDFDFD"/><path d="M166 138Q169.5 156.5 188 160Q169.5 163.5 166 182Q162.5 163.5 144 160Q162.5 156.5 166 138Z" fill="#C9A227"/></svg>
+    <div><b>BLACKK</b><span>MEDIA LTD</span></div>
+  </div>
+  <nav><a href="#">Blog</a><a href="#">Wiki</a><a href="#">Work</a><a href="#">Me</a></nav>
+</div></header>
+
+<div class="hero"><div class="w">
+  <div class="hero-text">
+    <h1>The best grows from nothing.</h1>
+    <p>Black is where you start.</p>
+    <a class="btn" href="#">Start here</a>
+  </div>
+  <svg class="grow" viewBox="0 0 360 600" aria-hidden="true">
+    <defs><linearGradient id="s" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FDFDFD" stop-opacity="0"/><stop offset=".35" stop-color="#FDFDFD" stop-opacity=".45"/><stop offset="1" stop-color="#FDFDFD"/></linearGradient></defs>
+    <g fill="none" stroke="url(#s)" stroke-width="2" stroke-linecap="round">
+      <path d="M180 600C180 470 176 340 196 178"/>
+      <path d="M180 470C184 410 246 392 283 312"/>
+      <path d="M181 520C176 470 116 452 93 390"/>
+    </g>
+    <path transform="translate(198 116) scale(.72)" d="M0 -92Q14.7 -14.7 92 0Q14.7 14.7 0 92Q-14.7 14.7 -92 0Q-14.7 -14.7 0 -92Z" fill="#FDFDFD"/>
+    <path transform="translate(284 282) scale(.36)" d="M0 -92Q14.7 -14.7 92 0Q14.7 14.7 0 92Q-14.7 14.7 -92 0Q-14.7 -14.7 0 -92Z" fill="#FDFDFD"/>
+    <path transform="translate(92 370) scale(.25)" d="M0 -92Q14.7 -14.7 92 0Q14.7 14.7 0 92Q-14.7 14.7 -92 0Q-14.7 -14.7 0 -92Z" fill="#C9A227"/>
+  </svg>
+</div></div>
+
+<section><div class="w latest">
+  <svg viewBox="0 0 528 360" aria-hidden="true">
+    <defs><linearGradient id="l" x1="0" x2="1"><stop offset="0" stop-color="#FDFDFD" stop-opacity="0"/><stop offset="1" stop-color="#FDFDFD" stop-opacity=".8"/></linearGradient>
+    <radialGradient id="r" cx=".2" cy=".4"><stop offset="0" stop-color="#3a3a3a"/><stop offset=".55" stop-color="#0d0d0d"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
+    <rect width="528" height="360" fill="#161616"/>
+    <g fill="url(#l)"><path d="M0 60L300 160V162L0 63Z"/><path d="M0 108L300 168V170L0 111Z"/><path d="M0 156L300 176V178L0 159Z"/><path d="M0 204L300 184V186L0 207Z"/><path d="M0 252L300 192V194L0 255Z"/><path d="M0 300L300 200V202L0 303Z"/></g>
+    <circle cx="350" cy="180" r="112" fill="url(#r)"/>
+  </svg>
+  <div>
+    <div class="smoke">Inspirational · All levels · 4 min</div>
+    <h2>Why everything here is black</h2>
+    <p>White reflects every colour. Black takes them all in. That's why it looks like nothing, and why so much can grow from it.</p>
+    <a href="#">Read the article</a>
+  </div>
+</div></section>
+
+<section class="topics"><div class="w">
+  <div><h3>Clean up</h3><p>Simpler code, calmer teams, fewer tickets.</p></div>
+  <div><h3>Build</h3><p>Java, Spring, React and architecture, explained clearly.</p></div>
+  <div><h3>Joy</h3><p>Ikigai, motivation and why we do this at all.</p></div>
+</div></section>
+
+<section><div class="w me">
+  <div><h2>Who writes this</h2><p>I'm Matthias, a full stack developer working with Java and React. I've built software in automotive, health and entertainment.</p><a href="#">More about me</a></div>
+  <div><h2>What Blackk is</h2><p>Blackk is for people who have discovered their potential and want to use it.</p><p class="smoke">This page changes as we do. <a class="smoke" href="#">See its history on GitHub</a></p></div>
+</div></section>
+
+<footer><div class="w"><div><a href="#">Privacy Policy</a><a href="#">Terms of Use</a><a href="#">Disclaimer</a></div><b>We inspire you.</b></div></footer>
+</body>
+</html>

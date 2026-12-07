@@ -1,0 +1,63 @@
+/* Blackk brand layer (see BRANDBOOK.md). Loaded after main.css.
+   To undo: remove the brand.css <link> lines from _layouts/default.html. */
+
+:root {
+  --blackk: #0B0B0B;
+  --graphite: #111111;
+  --carbon: #1C1C1C;
+  --slate: #2A2A2A;
+  --smoke: #828282;
+  --bone: #FDFDFD;
+  --gold: #C9A227;
+  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+
+body { font-family: var(--font-body); font-size: 17px; line-height: 1.6; color: var(--bone); background: var(--graphite); }
+
+h1, h2, h3, h4, .page-heading, .post-title, .post-list-heading, .post-link {
+  font-family: var(--font-display); font-weight: 600; letter-spacing: -0.01em;
+}
+
+/* Links */
+a, a:visited { color: var(--bone); text-decoration: underline; text-decoration-color: var(--slate); text-underline-offset: 3px; transition: color .25s, text-decoration-color .25s; }
+a:hover { color: var(--gold); text-decoration-color: var(--gold); }
+.post-link, .post-link:visited { text-decoration: none; }
+
+/* Header: black band, white wordmark */
+.site-header { background: var(--blackk); border-top: 0; border-bottom: 1px solid var(--slate); }
+.site-title, .site-title:visited {
+  font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: .08em;
+  color: var(--bone); background: none; text-decoration: none; font-size: 26px;
+}
+.site-title:hover { color: var(--gold); }
+.site-nav .page-link, .site-nav .page-link:visited { color: var(--smoke); text-decoration: none; text-transform: uppercase; font-size: 12px; letter-spacing: .08em; }
+.site-nav .page-link:hover { color: var(--bone); }
+@media screen and (max-width: 600px) {
+  .site-nav { background: var(--carbon); border-color: var(--slate); border-radius: 3px; }
+  .site-nav .menu-icon > svg { fill: var(--bone); }
+}
+
+/* Meta and quotes */
+.post-meta, .footer-col-wrapper { color: var(--smoke); }
+blockquote { color: var(--smoke); border-left-color: var(--gold); }
+hr { border: 0; border-top: 1px solid var(--slate); }
+
+/* Code */
+pre, code { font-family: var(--font-mono); background: var(--carbon); border-color: var(--slate); color: var(--bone); border-radius: 3px; }
+.highlight, .highlighter-rouge .highlight { background: var(--carbon); }
+
+/* Tables */
+table { color: var(--bone); border-color: var(--slate); }
+table tr:nth-child(even) { background: var(--carbon); }
+table th { background: var(--blackk); border-color: var(--slate); }
+table td { border-color: var(--slate); }
+
+/* Footer */
+.site-footer { background: var(--blackk); border-top: 1px solid var(--slate); }
+.site-footer .page-link, .site-footer .page-link:visited { color: var(--smoke); text-decoration: none; }
+.site-footer .page-link:hover { color: var(--bone); }
+.brand-tagline { font-family: var(--font-display); font-size: 18px; color: var(--bone); margin-bottom: 8px; }
+.brand-mark { width: 72px; height: auto; color: var(--bone); display: inline-block; }
+.brand-mark:hover { color: var(--gold); transition: color .3s; }

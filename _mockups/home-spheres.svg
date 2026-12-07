@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" width="1440" height="900">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&amp;family=Space+Grotesk:wght@600;700&amp;display=swap');
+      .display { font-family: 'Space Grotesk', -apple-system, 'Helvetica Neue', Arial, sans-serif; font-weight: 600; }
+      .body { font-family: 'Inter', -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1440" height="900" fill="#111"/>
+
+  <!-- header -->
+  <rect width="1440" height="72" fill="#0B0B0B"/>
+  <line x1="0" y1="72" x2="1440" y2="72" stroke="#2A2A2A"/>
+  <text x="350" y="46" class="display" font-weight="700" font-size="26" letter-spacing="2.4" fill="#FDFDFD">BLACKK</text>
+  <text x="980" y="43" class="body" font-size="12" letter-spacing="1" fill="#828282">CATEGORIES</text>
+  <text x="1080" y="43" class="body" font-size="12" letter-spacing="1" fill="#828282">TAGS</text>
+
+  <!-- content -->
+  <g class="body" fill="#FDFDFD">
+    <text x="350" y="160" class="display" font-size="54" letter-spacing="-0.5">We inspire you.</text>
+    <text x="350" y="202" font-size="19" fill="#828282">Bold products, built properly — and the stories behind them.</text>
+    <rect x="350" y="232" width="150" height="42" rx="3" fill="none" stroke="#FDFDFD"/>
+    <text x="425" y="258" font-size="14" font-weight="500" text-anchor="middle" letter-spacing="0.5">Explore work</text>
+
+    <text x="350" y="340" font-size="12" letter-spacing="1" fill="#828282">LATEST POST · FEB 9, 2026</text>
+    <text x="350" y="374" class="display" font-size="26">Java versions</text>
+    <text x="350" y="404" font-size="16" fill="#bdbdbd">A practical timeline of what changed — and what's worth upgrading for.  <tspan fill="#FDFDFD" text-decoration="underline">Read more</tspan></text>
+
+    <line x1="350" y1="440" x2="1090" y2="440" stroke="#2A2A2A"/>
+
+    <text x="350" y="482" font-size="12" letter-spacing="1" fill="#828282">PROJECTS</text>
+    <text x="350" y="516" class="display" font-size="21">Jaguar Land Rover</text>
+    <text x="350" y="540" font-size="13" fill="#828282">2023</text>
+    <text x="600" y="516" class="display" font-size="21">Kry · Livi</text>
+    <text x="600" y="540" font-size="13" fill="#828282">2023</text>
+    <text x="850" y="516" class="display" font-size="21">Calrec Audio</text>
+    <text x="850" y="540" font-size="13" fill="#828282">2020</text>
+  </g>
+
+  <!-- footer line -->
+  <g transform="translate(350 822) scale(0.36)" fill="#FDFDFD">
+    <path transform="translate(42 54) scale(34)" d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z"/>
+    <path transform="translate(86 36) scale(22)" d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z"/>
+    <path transform="translate(100 74) scale(13)" fill="none" stroke="#FDFDFD" stroke-width="0.14" d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z"/>
+  </g>
+  <text x="402" y="842" class="body" font-size="13" fill="#828282">Privacy Policy · Terms of Use · Disclaimer</text>
+  <text x="402" y="864" class="body" font-size="13" fill="#828282">© 2024 – 2026 Blackk Media Ltd</text>
+
+  <!-- flat spheres: one colour each, packed into the bottom-right corner with no gaps; ~18% of the screen -->
+  <g>
+    <circle cx="1440" cy="470" r="120" fill="#7C3AED"/>
+    <circle cx="1300" cy="520" r="110" fill="#9AD614"/>
+    <circle cx="1150" cy="610" r="115" fill="#FF7A1A"/>
+    <circle cx="1010" cy="720" r="105" fill="#E0218A"/>
+    <circle cx="900" cy="850" r="100" fill="#C9A227"/>
+    <circle cx="1380" cy="640" r="150" fill="#E0218A"/>
+    <circle cx="1210" cy="730" r="140" fill="#14B8D6"/>
+    <circle cx="1070" cy="870" r="130" fill="#7C3AED"/>
+    <circle cx="1420" cy="880" r="190" fill="#FF7A1A"/>
+    <circle cx="1240" cy="920" r="120" fill="#C9A227"/>
+  </g>
+</svg>
