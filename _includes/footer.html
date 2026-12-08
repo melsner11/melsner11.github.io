@@ -1,12 +1,17 @@
 <footer class="site-footer h-card">
   <data class="u-url" href="{{ "/" | relative_url }}"></data>
 
-  <div class="wrapper">
+  {%- comment -%}
+    Bootstrap grid:
+      row 1  footer-menu (left)  |  slogan + three stars (right)
+      row 2  legal links
+      row 3  copyright
+    Old minima columns: _backup/pre-bootstrap-2026-12-08/_includes/footer.html
+  {%- endcomment -%}
+  <div class="container">
 
-<!--    <h2 class="footer-heading">{{ site.title | escape }}</h2>-->
-
-    <div class="footer-col-wrapper">
-      <div class="footer-col footer-col-1">
+    <div class="row align-items-start">
+      <div class="col">
         {%- comment -%} footer-menu: pages with `menu: main` (moved here from the header). {%- endcomment -%}
         <nav class="footer-menu" aria-label="Menu">
           {%- assign menu_pages = site.pages | where: "menu", "main" | sort: "title" -%}
@@ -14,25 +19,16 @@
           <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>
           {%- endfor -%}
         </nav>
+        {%- if site.email -%}
         <ul class="contact-list">
-          <li class="p-name">
-            {%- if site.author -%}
-<!--              {{ site.author | escape }}-->
-            {%- else -%}
-<!--              {{ site.title | escape }}-->
-            {%- endif -%}
-            </li>
-            {%- if site.email -%}
-            <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
-            {%- endif -%}
+          <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         </ul>
+        {%- endif -%}
       </div>
 
-      <div class="footer-col footer-col-2">
-<!--        {%- include social.html -%}-->
-      </div>
+      {%- comment -%} Social links, switched off: {%- include social.html -%} {%- endcomment -%}
 
-      <div class="footer-col footer-col-3" style="text-align:right">
+      <div class="col-auto text-end">
         <p class="brand-tagline">{{- site.description | escape -}}</p>
         <svg class="brand-mark" viewBox="0 0 120 90" role="img" aria-label="Blackk three stars">
           <defs><path id="star" d="M0,-1 L0.2245,-0.309 L0.9511,-0.309 L0.3633,0.118 L0.5878,0.809 L0,0.382 L-0.5878,0.809 L-0.3633,0.118 L-0.9511,-0.309 L-0.2245,-0.309 Z"/></defs>
@@ -43,14 +39,13 @@
       </div>
     </div>
 
-
-    <div class="footer-col-wrapper" markDown="1">
-      <a class="page-link" href="{{ site.baseurl }}/legal/privacy-policy.html">Privacy Policy</a>,
-      <a class="page-link" href="{{ site.baseurl }}/legal/terms-of-use.html">Terms Of Use</a>,
-      <a class="page-link" href="{{ site.baseurl }}/legal/disclaimer.html">Disclaimer</a>
-<!--      <a class="page-link" href="{{ site.baseurl }}/legal/cookie-policy.html">Cookie Policy</a>-->
+    <div class="footer-legal">
+      <a href="{{ site.baseurl }}/legal/privacy-policy.html">Privacy Policy</a>,
+      <a href="{{ site.baseurl }}/legal/terms-of-use.html">Terms Of Use</a>,
+      <a href="{{ site.baseurl }}/legal/disclaimer.html">Disclaimer</a>
+<!--      <a href="{{ site.baseurl }}/legal/cookie-policy.html">Cookie Policy</a>-->
     </div>
-    <div class="footer-col-wrapper ">
+    <div class="footer-copy">
     © Copyright 2024 - 2025 Blackk Media LTD
     </div>
   </div>

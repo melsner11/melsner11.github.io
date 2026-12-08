@@ -1,20 +1,33 @@
 <header class="site-header" role="banner">
 
-  <div class="wrapper">
+  {%- comment -%}
+    Bootstrap navbar: logo left, header-menu right.
+    Below 768px (navbar-expand-md) the menu collapses behind a menu icon; tapping it opens the list.
+    Needs Bootstrap's JavaScript (loaded at the end of _layouts/default.html).
+  {%- endcomment -%}
+  <nav class="navbar navbar-expand-md p-0" aria-label="Main">
+  <div class="container">
     {%- assign default_paths = site.pages | map: "path" -%}
     {%- assign page_paths = site.header_pages | default: default_paths -%}
-    <a class="site-title" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
+    <a class="site-title navbar-brand" rel="author" href="{{ "/" | relative_url }}">{{ site.title | escape }}</a>
 
     {%- comment -%} header-menu: pages with `header_menu: <number>` in their front matter, in that order
         (Blog, Dev-Wiki, Dev, Series). {%- endcomment -%}
     {%- assign header_pages = site.pages | where_exp: "p", "p.header_menu" | sort: "header_menu" -%}
     {%- if header_pages.size > 0 -%}
-    <nav class="header-menu" aria-label="Main">
-      {%- for p in header_pages -%}
-      <a href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>
-      {%- endfor -%}
-    </nav>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#header-menu" aria-controls="header-menu" aria-expanded="false" aria-label="Open menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse justify-content-end" id="header-menu">
+      <ul class="navbar-nav header-menu">
+        {%- for p in header_pages -%}
+        <li class="nav-item"><a class="nav-link" href="{{ p.url | relative_url }}"{% if page.url == p.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </div>
     {%- endif -%}
+  </div>
+  </nav>
 
     {%- comment -%} Menu moved to the footer on 2026-12-08 (see _includes/footer.html, "footer-menu").
         Delete this comment tag and its endcomment to show it in the header again.
@@ -53,5 +66,4 @@
       </nav>
     {%- endif -%}
     {%- endcomment -%}
-  </div>
 </header>
