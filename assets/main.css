@@ -200,3 +200,18 @@ table td { border: 1px solid #e8e8e8; }
 .highlight .vg { color: #008080; }
 .highlight .vi { color: #008080; }
 .highlight .il { color: #099; }
+
+/** Categories page: visible hierarchy for level 1 / 2 / 3 */
+.cat-tree { margin-top: 10px; }
+.cat-head { margin-bottom: 10px; }
+.cat-1 { margin-bottom: 48px; }
+.cat-head-1 { font-size: 34px; font-weight: 700; letter-spacing: -1px; text-transform: capitalize; padding-bottom: 8px; border-bottom: 2px solid #fdfdfd; }
+.cat-count { font-size: 14px; font-weight: 400; letter-spacing: 0; color: #828282; vertical-align: middle; margin-left: 6px; }
+.cat-2 { margin: 24px 0 0 18px; padding-left: 18px; border-left: 2px solid #444; }
+.cat-head-2 { font-size: 24px; font-weight: 600; text-transform: capitalize; color: #e0e0e0; }
+.cat-3 { margin: 16px 0 0 4px; padding-left: 16px; border-left: 1px solid #333; }
+.cat-head-3 { font-size: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 2px; color: #9a9a9a; }
+.cat-posts { list-style: none; margin: 0 0 8px 0; }
+.cat-posts li { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
+.cat-posts a { font-size: 17px; }
+.cat-date { font-size: 13px; color: #828282; white-space: nowrap; }

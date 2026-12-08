@@ -5,21 +5,40 @@ title: Categories
 menu: main
 ---
 
+{%- comment -%}
+  Builds a tree from each post's `categories:` front matter, in order:
+  categories[0] = level 1 (main category), [1] = level 2, [2] = level 3.
+  Posts are listed at the deepest level they belong to.
+{%- endcomment -%}
 
-<div id="archives">
-    {% for category in site.categories %}
-    <div class="archive-group">
-        {% capture category_name %}{{ category | first }}{% endcapture %}
-        <div id="#{{ category_name | slugize }}"></div>
-        <p></p>
+<div class="cat-tree">
+  {%- assign level1 = site.posts | group_by_exp: "p", "p.categories[0]" -%}
+  {%- for g1 in level1 -%}
+  <section class="cat cat-1" id="{{ g1.name | slugify }}">
+    <h2 class="cat-head cat-head-1">{{ g1.name | replace: "-", " " }} <span class="cat-count">{{ g1.items | size }}</span></h2>
 
-        <h3 class="category-head">{{ category_name }}</h3>
-        <a name="{{ category_name | slugize }}"></a>
-        {% for post in site.categories[category_name] %}
-        <article class="archive-item">
-            <h4><a href="{{ site.baseurl }}{{ post.url }}">{{post.title}}</a></h4>
-        </article>
-        {% endfor %}
-    </div>
-    {% endfor %}
+    {%- assign level2 = g1.items | group_by_exp: "p", "p.categories[1]" -%}
+    {%- for g2 in level2 -%}
+      {%- if g2.name == nil or g2.name == "" -%}
+        {%- include category-posts.html posts=g2.items -%}
+      {%- else -%}
+      <section class="cat cat-2" id="{{ g1.name | slugify }}-{{ g2.name | slugify }}">
+        <h3 class="cat-head cat-head-2">{{ g2.name | replace: "-", " " }}</h3>
+
+        {%- assign level3 = g2.items | group_by_exp: "p", "p.categories[2]" -%}
+        {%- for g3 in level3 -%}
+          {%- if g3.name == nil or g3.name == "" -%}
+            {%- include category-posts.html posts=g3.items -%}
+          {%- else -%}
+          <section class="cat cat-3" id="{{ g1.name | slugify }}-{{ g2.name | slugify }}-{{ g3.name | slugify }}">
+            <h4 class="cat-head cat-head-3">{{ g3.name | replace: "-", " " }}</h4>
+            {%- include category-posts.html posts=g3.items -%}
+          </section>
+          {%- endif -%}
+        {%- endfor -%}
+      </section>
+      {%- endif -%}
+    {%- endfor -%}
+  </section>
+  {%- endfor -%}
 </div>

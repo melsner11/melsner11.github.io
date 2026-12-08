@@ -69,7 +69,7 @@ navigation in blackk website - KonMari website - ikigai website - trfrt to conso
 
 ```
 +--------------------------------------------------------------+
-| * BLACKK                        Blog   Wiki   Work   Me      |
+| * BLACKK                        Blog   Wiki   Projects  Me   |
 +--------------------------------------------------------------+
 |                                                              |
 |   Less complexity.                                           |
@@ -94,7 +94,10 @@ navigation in blackk website - KonMari website - ikigai website - trfrt to conso
 my comment:
 yes, this layout looks good
 one complex article at the beginning, about quantum computing or prime numbers, something complex mathematical, integral or differential
-
+Blog : is one post a month about anything - as I feel 
+Wiki: posts wiki about solid, dry, kiss, refactoring, code smells, validators (what it is, examples :second brain)
+Dev: posts I post in slack channel - inspiring, related, confrontational, behind the scenes, educational
+Serie: 3d graphics(...), algorithms(...) - because we are a media company
 
 - Black hero with one sentence and one button. The Sparks logo is live and the Star Gold accent stays under 5 %.
 - Every article has an image, title, type, level and reading time, all from one template.
