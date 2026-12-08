@@ -1,0 +1,27 @@
+{%- comment -%}
+  Outputs a short teaser for an article. Used on the start page (LATEST and MORE ARTICLES).
+  Usage: {% include teaser.html post=post words=26 %}
+  Order: `summary:` front matter, else the first paragraph with at least 8 words,
+  else the start of the article's text, else lorem ipsum until the article is written.
+{%- endcomment -%}
+{%- assign tz_post = include.post -%}
+{%- assign tz_words = include.words | default: 26 -%}
+{%- assign tz_first = "" -%}
+{%- assign tz_paras = tz_post.content | split: "<p>" -%}
+{%- for tz_chunk in tz_paras offset: 1 -%}
+  {%- assign tz_para = tz_chunk | split: "</p>" | first | strip_html | strip -%}
+  {%- assign tz_n = tz_para | number_of_words -%}
+  {%- if tz_n >= 8 -%}{%- assign tz_first = tz_para -%}{%- break -%}{%- endif -%}
+{%- endfor -%}
+{%- assign tz_body = tz_post.content | newline_to_br | replace: "<br />", " " | strip_html | strip -%}
+{%- if tz_body == tz_post.title -%}{%- assign tz_body = "" -%}{%- endif -%}
+{%- if tz_post.summary -%}
+  {%- assign tz_text = tz_post.summary -%}
+{%- elsif tz_first != "" -%}
+  {%- assign tz_text = tz_first | truncatewords: tz_words -%}
+{%- elsif tz_body != "" -%}
+  {%- assign tz_text = tz_body | truncatewords: tz_words -%}
+{%- else -%}
+  {%- assign tz_text = "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." -%}
+{%- endif -%}
+{{- tz_text | escape -}}

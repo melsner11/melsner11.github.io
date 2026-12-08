@@ -1,0 +1,29 @@
+{%- comment -%}
+  Lists posts for a header-menu page (Blog, Dev-Wiki, Dev, Series).
+  A post is shown when EITHER
+    - it lives in a folder listed in the page's `show_folders:` (e.g. [dev] = _posts/dev/ and its subfolders), or
+    - its FIRST category is listed in the page's `show_categories:`.
+  Usage: {% include section-posts.html %}
+{%- endcomment -%}
+{%- assign shown = 0 -%}
+<ul class="cat-posts section-posts">
+  {%- for post in site.posts -%}
+    {%- assign match = false -%}
+    {%- for f in page.show_folders -%}
+      {%- assign prefix = "_posts/" | append: f | append: "/" -%}
+      {%- if post.path contains prefix -%}{%- assign match = true -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign main_cat = post.categories | first -%}
+    {%- if page.show_categories contains main_cat -%}{%- assign match = true -%}{%- endif -%}
+    {%- if match -%}
+    {%- assign shown = shown | plus: 1 -%}
+    <li>
+      <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+      <span class="cat-date">{{ post.date | date: "%b %Y" }}</span>
+    </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{%- if shown == 0 -%}
+<p class="section-empty">The first article is on its way.</p>
+{%- endif -%}
