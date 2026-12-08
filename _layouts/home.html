@@ -1,47 +1,113 @@
 ---
 layout: default
 ---
+{%- comment -%}
+  START PAGE
+  Built from _mockups/home-start.html and the 6-month layout in PLAN.md.
+  Copy comes from index.markdown front matter (page.hero, page.topics, page.about).
+  Original page: _backup/start-page-2026-12-08/.
 
-<div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-  {%- endif -%}
-  This home layout is in _layouts folder.
+  Sections, top to bottom (each has the same name as its id="" in the page):
+    1. HERO           id="hero"           text from About.md            on
+    2. LATEST         id="latest"         newest article, text excerpt  on
+    3. TOPICS         id="topics"         Clean up / Build / Joy        off (commented out)
+    4. MORE ARTICLES  id="more-articles"  one row, 3 cards              on
+    5. ABOUT          id="about"          Who writes this / What it is  off (commented out)
 
-  {{ content }}
+  To switch a section off: wrap it in {% comment %} ... {% endcomment %}.
+  To switch it on again: delete that pair.
 
-   <!-- 1. Display the latest post -->
-  <div class="latest-post">
-    {% assign latest_post = site.posts[0] %}
-    <h2>Latest Post</h2>
-    <h3><a href="{{ site.baseurl }}{{ latest_post.url }}">{{ latest_post.title }}</a></h3>
-    <p class="meta">{{ latest_post.date | date: "%B %-d, %Y" }}</p>
-    <div class="excerpt">
-      {{ latest_post.excerpt | strip_html | truncatewords: 50 }}
-      <a href="{{ site.baseurl }}{{ latest_post.url }}">Read More</a>
-    </div>
-  </div>
+  Articles can set optional front matter that LATEST and MORE ARTICLES show:
+    type: Educational   level: Senior   summary: "One sentence"
+  Without summary, _includes/teaser.html picks the first paragraph, or lorem ipsum if the article is empty.
+{%- endcomment -%}
+{%- assign latest = site.posts[0] -%}
 
-  {%- if site.posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <ul class="post-list">
-      {%- for post in site.posts -%}
-      <li>
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
+<div class="home-v2">
+
+  {%- comment -%} ==================== 1. HERO ==================== {%- endcomment -%}
+  <section class="hv-hero" id="hero">
+    <div class="hv-w">
+      <div class="hv-hero-text">
+        <h1>{{ page.hero.title }}</h1>
+        <p>{{ page.hero.subtitle }}</p>
+        {%- if page.hero.values -%}
+        <div class="hv-values">{{ page.hero.values | join: " · " }}</div>
         {%- endif -%}
-      </li>
-      {%- endfor -%}
-    </ul>
+      </div>
+    </div>
+  </section>
 
-    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
+  {%- comment -%} ==================== 2. LATEST ==================== {%- endcomment -%}
+  {%- if latest -%}
+  {%- assign words = latest.content | strip_html | number_of_words -%}
+  {%- assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 -%}
+  <section class="hv-latest" id="latest">
+    <div class="hv-w">
+      <div class="hv-latest-text">
+        <div class="hv-label">Latest</div>
+        <div class="hv-meta">
+          {%- if latest.type -%}{{ latest.type }} · {% endif -%}
+          {%- if latest.level -%}{{ latest.level }} · {% endif -%}
+          {{ minutes }} min read
+        </div>
+        <h2><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
+        <p>{% include teaser.html post=latest words=60 %}</p>
+        <a href="{{ latest.url | relative_url }}">Read the article</a>
+      </div>
+    </div>
+  </section>
   {%- endif -%}
+
+  {%- comment -%} ==================== 3. TOPICS (off) ====================
+  Switched off on 2026-12-08. Delete this comment tag and its endcomment to show it again.
+  <section class="hv-topics" id="topics">
+    <div class="hv-w hv-cols-3">
+      {%- for t in page.topics -%}
+      <div><h3>{{ t.title }}</h3><p>{{ t.text }}</p></div>
+      {%- endfor -%}
+    </div>
+  </section>
+  {%- endcomment -%}
+
+  {%- comment -%} ==================== 4. MORE ARTICLES ==================== {%- endcomment -%}
+  {%- if site.posts.size > 1 -%}
+  <section class="hv-all" id="more-articles">
+    <div class="hv-w">
+      <div class="hv-all-head">
+        <div class="hv-label">More articles</div>
+        <a class="hv-all-link" href="{{ "/categories/" | relative_url }}">All articles</a>
+      </div>
+      <div class="hv-cards">
+        {%- for post in site.posts offset: 1 limit: 3 -%}
+        <a class="hv-card" href="{{ post.url | relative_url }}">
+          <span class="hv-meta">{{ post.categories | last | replace: "-", " " | capitalize }} · {{ post.date | date: "%b %Y" }}</span>
+          <span class="hv-card-title">{{ post.title | escape }}</span>
+          <span class="hv-card-text">{% include teaser.html post=post words=26 %}</span>
+          <span class="hv-card-more">Read →</span>
+        </a>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+  {%- endif -%}
+
+  {%- comment -%} ==================== 5. ABOUT (off) ====================
+  Switched off on 2026-12-08. Delete this comment tag and its endcomment to show it again.
+  <section class="hv-about" id="about">
+    <div class="hv-w hv-cols-2">
+      <div>
+        <h2>{{ page.about.who_title }}</h2>
+        <p>{{ page.about.who_text }}</p>
+        <a href="{{ page.about.who_url | relative_url }}">{{ page.about.who_link }}</a>
+      </div>
+      <div>
+        <h2>{{ page.about.what_title }}</h2>
+        <p>{{ page.about.what_text }}</p>
+        <p class="hv-smoke">This page changes as we do. <a href="{{ page.about.history_url }}">See its history on GitHub</a></p>
+      </div>
+    </div>
+  </section>
+  {%- endcomment -%}
 
 </div>

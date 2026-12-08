@@ -7,6 +7,13 @@
 
     <div class="footer-col-wrapper">
       <div class="footer-col footer-col-1">
+        {%- comment -%} footer-menu: pages with `menu: main` (moved here from the header). {%- endcomment -%}
+        <nav class="footer-menu" aria-label="Menu">
+          {%- assign menu_pages = site.pages | where: "menu", "main" | sort: "title" -%}
+          {%- for p in menu_pages -%}
+          <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>
+          {%- endfor -%}
+        </nav>
         <ul class="contact-list">
           <li class="p-name">
             {%- if site.author -%}

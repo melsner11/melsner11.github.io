@@ -95,9 +95,9 @@ my comment:
 yes, this layout looks good
 one complex article at the beginning, about quantum computing or prime numbers, something complex mathematical, integral or differential
 Blog : is one post a month about anything - as I feel 
-Wiki: posts wiki about solid, dry, kiss, refactoring, code smells, validators (what it is, examples :second brain)
+Dev-Wiki: posts wiki about solid, dry, kiss, refactoring, code smells, validators (what it is, examples :second brain)
 Dev: posts I post in slack channel - inspiring, related, confrontational, behind the scenes, educational
-Serie: 3d graphics(...), algorithms(...) - because we are a media company
+Series: 3d graphics(...), algorithms(...) - because we are a media company
 
 - Black hero with one sentence and one button. The Sparks logo is live and the Star Gold accent stays under 5 %.
 - Every article has an image, title, type, level and reading time, all from one template.
@@ -296,3 +296,13 @@ Several come from the topic list in `README.md`, so the raw material exists. Per
 2. Logo: which Sparks version? (C2 · Gold goal is recommended in the changelog)
 3. Colourful spheres on the home page: yes or no? They conflict with the 80 % black rule.
 4. Own domain: blackk-media.co.uk, or stay on GitHub's address?
+
+### Parked
+
+Ideas we started and put aside on purpose. Pick one up by asking for it.
+
+| Item | Parked on | Where it stands | Next step when picked up |
+|---|---|---|---|
+| **Comments on Dev posts** | 8 Dec 2026 | Wanted at the bottom of every post in `_posts/dev/` (guild channel posts). Choice open: **giscus** (recommended: free, no ads or tracking cookies, dark theme, comments stored in GitHub Discussions) or **Disqus** (free plan shows ads and needs a cookie banner). | You: turn on Discussions for the repo and install the giscus app. Then: add the comment box to Dev posts only and update the privacy policy. The unused `_includes/disqus.html` can be removed. |
+| **Site search** | 8 Dec 2026 | GitHub Pages allows no search plugin, so search has to run in the browser. Recommended: **Simple-Jekyll-Search**, enough for about 10 articles. Alternatives: Lunr.js (ranked full-text search), Pagefind (needs a GitHub Actions deploy). | Add a `search.json` index of all posts, a search box or page, the script, and dark styling. |
+| **Colourful spheres on the start page** | 18 Nov 2026 | Mockup approved with "ok almost": flat single-colour circles packed into the bottom-right corner, about 18 % of the screen. Files: `_mockups/home-spheres.svg` and `.png`. Not on the site. Rules so far: one flat colour per sphere, no black between them, bottom-right only, at most 30 % of the screen. | Tweak the existing SVG. If adopted, update the brandbook, because the spheres break its "80 % black / 5 % accent" rule (see Open decisions, point 3). |

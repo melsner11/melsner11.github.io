@@ -58,4 +58,7 @@ Ten reasons for blackk is a great colour in all sences:
 What blackk is about can change after 6 months , why not we improve
     - first 6 months - dev blog - inspiring, eduction, 
         
-    
+
+
+For the Ai generated blog posts I tell te AI to ask as a professor of mathematics, quamtum physics, computing. 
+As the audience for the AI I told it to write for the reader personality "Huckleberry Finn"

@@ -1,20 +1,21 @@
 ---
 layout: default
 ---
+{%- comment -%} Original version: _backup/post-layout-2026-12-08/post.html {%- endcomment -%}
+{%- assign words = content | strip_html | number_of_words -%}
+{%- assign minutes = words | plus: 199 | divided_by: 200 | at_least: 1 -%}
 <article class="post h-entry" itemscope itemtype="http://schema.org/BlogPosting">
 
   <header class="post-header">
-    <small>{{ page.date | date: "%-d %B %Y" }}</small>
     <h1 class="post-title p-name" itemprop="name headline">{{ page.title | escape }}</h1>
-    posts layout is in  layouts folder
     <p class="post-meta">
-      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        {{ page.date | date: date_format }}
-      </time>
+      <time class="dt-published" datetime="{{ page.date | date_to_xmlschema }}" itemprop="datePublished">{{ page.date | date: "%-d %B %Y" }}</time>
+      {%- if page.type %} · {{ page.type }}{% endif -%}
+      {%- if page.level %} · {{ page.level }}{% endif %} · {{ minutes }} min read
       {%- if page.author -%}
-        • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
-      {%- endif -%}</p>
+        · <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
+      {%- endif -%}
+    </p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
@@ -27,12 +28,11 @@ layout: default
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 
+  {%- assign by = page.author | default: site.author -%}
+  {%- if by -%}<p class="view">by {{ by }}</p>{%- endif -%}
 
-<p class="view">by {{ page.author | default: site.author }}</p>
-
-{% if page.tags %}
-  <small>tags: <em>{{ page.tags | join: "</em> - <em>" }}</em></small>
-{% endif %}
-
+  {%- if page.tags.size > 0 -%}
+  <p class="post-meta">Tags: {{ page.tags | join: " · " }}</p>
+  {%- endif -%}
 
 </article>

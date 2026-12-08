@@ -6,7 +6,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono&family=Space+Grotesk:wght@600;700&display=swap">
   <link rel="stylesheet" href="{{ "/assets/brand.css" | relative_url }}">
 
-  <body>
+  <body class="layout-{{ page.layout | default: "none" }}">
 
     {%- include header.html -%}
 
