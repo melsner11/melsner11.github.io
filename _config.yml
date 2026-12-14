@@ -23,8 +23,17 @@
 
 title: Blackk
 business: Blackk Media Ltd
-email:
-domain: melsner11.github.io
+# Company details (UK disclosure rules). Shown in the Privacy Policy, "Who we are".
+# Fill in the empty values; an empty value is simply not shown. Restart `jekyll serve` after editing.
+company:
+  name: Blackk Media Ltd
+  registered_in: "England and Wales"        # e.g. England and Wales
+  number: ""               # Companies House registration number
+  address: "Engelsfield, Preston New Road, BB2 7NS"              # registered office, one line, e.g. 1 Example Street, London EC1A 1AA
+  email: melsner@blackk.co.uk   # contact for privacy questions (already used in section 12)
+  vat: ""                  # VAT number, only if VAT-registered
+email: melsner@blackk.co.uk
+domain: blackk.co.uk
 description: >- # this means to ignore newlines until "baseurl:"
   We inspire you.
 baseurl: "" # the subpath of your site, e.g. /blog

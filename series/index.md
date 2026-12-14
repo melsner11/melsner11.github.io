@@ -2,7 +2,7 @@
 layout: page
 title: Series
 permalink: /series/
-header_menu: 4
+# header_menu: 4   # hidden 2026-12-14: remove the leading # to show it in the header again
 show_categories: [series, algorithms, 3d graphics]
 ---
 

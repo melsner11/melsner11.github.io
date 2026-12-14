@@ -3,16 +3,30 @@ layout: page
 permalink: /categories/
 title: Categories
 menu: main
+show_folders: [dev]   # only posts in these _posts/ subfolders are listed. Delete this line to list every post again.
 ---
 
 {%- comment -%}
   Builds a tree from each post's `categories:` front matter, in order:
   categories[0] = level 1 (main category), [1] = level 2, [2] = level 3.
   Posts are listed at the deepest level they belong to.
+  With `show_folders:` in the front matter, only posts in those _posts/ subfolders are used.
 {%- endcomment -%}
 
+{%- if page.show_folders -%}
+  {%- assign cat_posts = "" | split: "" -%}
+  {%- for post in site.posts -%}
+    {%- for f in page.show_folders -%}
+      {%- assign prefix = "_posts/" | append: f | append: "/" -%}
+      {%- if post.path contains prefix -%}{%- assign cat_posts = cat_posts | push: post -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign cat_posts = site.posts -%}
+{%- endif -%}
+
 <div class="cat-tree">
-  {%- assign level1 = site.posts | group_by_exp: "p", "p.categories[0]" -%}
+  {%- assign level1 = cat_posts | group_by_exp: "p", "p.categories[0]" -%}
   {%- for g1 in level1 -%}
   <section class="cat cat-1" id="{{ g1.name | slugify }}">
     <h2 class="cat-head cat-head-1">{{ g1.name | replace: "-", " " }} <span class="cat-count">{{ g1.items | size }}</span></h2>
@@ -42,3 +56,6 @@ menu: main
   </section>
   {%- endfor -%}
 </div>
+{%- if cat_posts.size == 0 -%}
+<p class="section-empty">The first article is on its way.</p>
+{%- endif -%}
