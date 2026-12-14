@@ -4,3 +4,8 @@ _site
 .jekyll-metadata
 vendor
 .brand-backup/
+
+# Private notes, kept locally only
+PLAN.md
+CHANGELOG.md
+About.md

@@ -61,6 +61,7 @@ exclude:
   - CLAUDE.md
   - CHANGELOG.md
   - PLAN.md
+  - About.md
   - BRANDBOOK.md
   - README.md
   - Gemfile
