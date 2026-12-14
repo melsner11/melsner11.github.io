@@ -19,11 +19,13 @@
           <a href="{{ p.url | relative_url }}"{% if p.url == page.url %} aria-current="page"{% endif %}>{{ p.title | escape }}</a>
           {%- endfor -%}
         </nav>
+        {%- comment -%} Email removed from the footer on 2026-12-14. Delete this comment tag and its endcomment to show it again.
         {%- if site.email -%}
         <ul class="contact-list">
           <li><a class="u-email" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
         </ul>
         {%- endif -%}
+        {%- endcomment -%}
       </div>
 
       {%- comment -%} Social links, switched off: {%- include social.html -%} {%- endcomment -%}
